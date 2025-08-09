@@ -18,20 +18,7 @@
 
 name: Compliance Test
 
-on:
-  # Run on push to main/master/develop (e.g. after PR is merged)
-  push:
-    branches:
-      - main
-      - master
-  # Run on PR to main/master/develop
-  pull_request:
-    branches:
-      - main
-      - master
-      - develop
-
-# Cancel redundant jobs (if a new job is triggered for the same workflow and ref)
+on: push
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -51,7 +38,7 @@ jobs:
         compute: ["local"]
         storage: ["local", "s3"]
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       # Required to access the 'tests/mongo.config.yml' file
       # Perhaps uploading it as an artifact would be more efficient?
